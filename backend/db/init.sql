@@ -1,23 +1,41 @@
--- One-time database setup for Connect.
+-- One-time database setup for Connect. Run as a PostgreSQL administrator.
 --
 -- Run this ONCE as the PostgreSQL superuser. From a terminal:
 --
 --   "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -f backend/db/init.sql
 --
--- psql will prompt for your postgres password. This script only creates the
--- database; the application itself creates/updates tables on startup (JPA
--- ddl-auto=update during development).
+-- psql will prompt for your administrator password. The application schema is
+-- created and evolved by Flyway; Hibernate only validates it in production.
 
 -- Create the application database (ignore the error if it already exists).
 CREATE DATABASE connect;
 
 -- ---------------------------------------------------------------------------
--- OPTIONAL (recommended for better security): use a dedicated app role instead
--- of the postgres superuser. If you do this, set DB_USERNAME=connect_app and
--- DB_PASSWORD=<the password below> in backend/.env, and pick a strong password.
+-- Create a dedicated runtime role. It can read and write application data but
+-- cannot create/alter/drop tables, roles, or databases. Pick a strong password
+-- and keep it in the deployment secret store, not in source control.
+-- A separate connect_owner role owns the schema and runs Flyway migrations.
 --
---   CREATE ROLE connect_app WITH LOGIN PASSWORD 'change-me-strong';
---   GRANT ALL PRIVILEGES ON DATABASE connect TO connect_app;
---   \connect connect
---   GRANT ALL ON SCHEMA public TO connect_app;
--- ---------------------------------------------------------------------------
+-- Replace both placeholder passwords before running this script.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'connect_app') THEN
+        CREATE ROLE connect_app LOGIN PASSWORD 'replace-with-a-strong-secret';
+    END IF;
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'connect_owner') THEN
+        CREATE ROLE connect_owner LOGIN PASSWORD 'replace-with-a-different-strong-secret';
+    END IF;
+END
+$$;
+GRANT CONNECT ON DATABASE connect TO connect_app;
+GRANT CONNECT ON DATABASE connect TO connect_owner;
+\connect connect
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+ALTER SCHEMA public OWNER TO connect_owner;
+GRANT USAGE ON SCHEMA public TO connect_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO connect_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO connect_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE connect_owner IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO connect_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE connect_owner IN SCHEMA public
+    GRANT USAGE, SELECT ON SEQUENCES TO connect_app;

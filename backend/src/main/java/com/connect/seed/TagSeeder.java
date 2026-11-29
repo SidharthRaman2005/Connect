@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,16 +18,15 @@ import com.connect.entity.TagStatus;
 import com.connect.repository.TagRepository;
 
 /**
- * Seeds the predefined, approved tag catalog on startup (M2.2).
+ * Seeds the predefined, approved tag catalog on startup in non-production profiles (M2.2).
  *
- * <p>Runs on every boot but is idempotent: a tag is inserted only if no tag of
- * the same category and name already exists, so restarts and manual edits are
- * safe. This stands in for a migration while the project uses
- * {@code ddl-auto=update}; it should move to a Flyway migration alongside the
- * schema when migrations are introduced.
+ * <p>Runs on every development boot but is idempotent: a tag is inserted only
+ * if no tag of the same category and name already exists. Production receives
+ * the catalog through Flyway and performs no catalog writes at application boot.
  */
 @Component
 @Order(1) // run before DevDataSeeder so dummy students can reference seeded tags
+@Profile("!prod") // production catalog is inserted by Flyway, never at application startup
 public class TagSeeder implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(TagSeeder.class);

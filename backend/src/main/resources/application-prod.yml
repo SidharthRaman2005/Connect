@@ -1,0 +1,33 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    # Production credentials and connection details must be supplied by the deployment environment.
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    url: ${DB_URL}
+    user: ${DB_MIGRATION_USERNAME}
+    password: ${DB_MIGRATION_PASSWORD}
+
+app:
+  cors:
+    # Comma-separated exact origins, including scheme and port where applicable.
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS}
+  dev:
+    seed-dummies: false
+    seed-enabled: false
+  auth:
+    google-client-id: ${GOOGLE_CLIENT_ID}
+
+management:
+  endpoint:
+    health:
+      show-details: never

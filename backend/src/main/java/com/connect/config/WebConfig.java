@@ -32,6 +32,9 @@ public class WebConfig implements WebMvcConfigurer {
 
     public WebConfig(@Value("${app.cors.allowed-origins:http://localhost:5173}") String[] allowedOrigins,
                      @Value("${app.uploads.dir:uploads}") String uploadsDir) {
+        if (Arrays.stream(allowedOrigins).anyMatch(origin -> origin.isBlank() || origin.contains("*"))) {
+            throw new IllegalArgumentException("CORS allowed origins must be explicit origins; wildcards are not allowed");
+        }
         this.allowedOrigins = Arrays.asList(allowedOrigins);
         this.uploadsDir = uploadsDir;
     }
