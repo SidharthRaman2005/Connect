@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import { useTheme } from "../theme/ThemeProvider";
 import { api, hasLocalMedia, resolveMediaUrl } from "../lib/api";
 import NotificationBell from "./NotificationBell";
+import BrandMark from "./BrandMark";
 
 const navigation = [
   { to: "/dashboard", label: "Home", icon: "⌂", end: true },
@@ -130,7 +131,7 @@ function stripRegistrationNumber(name) {
 function NavBrand() {
   return (
     <div className="app-brand" aria-label="Connect">
-      <span className="app-brand__mark" aria-hidden="true"><i /><i /><i /><i /></span>
+      <span className="app-brand__mark"><BrandMark /></span>
       <span>CONNECT</span>
     </div>
   );

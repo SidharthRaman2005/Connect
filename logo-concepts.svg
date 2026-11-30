@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1030" viewBox="0 0 1500 1030" role="img" aria-labelledby="title desc">
+  <title id="title">Connect logo concepts</title>
+  <desc id="desc">Four matte lime and charcoal logo directions for Connect: Network C, Linked Loops, Common Ground, and The Bridge.</desc>
+  <rect width="1500" height="1030" fill="#101112"/>
+
+  <text x="64" y="73" fill="#B7F24A" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3">CONNECT / IDENTITY EXPLORATION</text>
+  <text x="64" y="135" fill="#F1F4F2" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="750" letter-spacing="-1.2">Four ways to show connection.</text>
+  <text x="64" y="172" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="17">Matte charcoal · fluorescent lime · simplified for app icons and small sizes</text>
+
+  <!-- Concept 1 -->
+  <g transform="translate(64 220)">
+    <rect width="660" height="350" rx="24" fill="#191C1E" stroke="#363A3E" stroke-width="2"/>
+    <rect x="36" y="38" width="104" height="104" rx="28" fill="#B7F24A"/>
+    <path d="M68 70H105M68 70V110M68 110H105" fill="none" stroke="#17200D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="68" cy="70" r="7" fill="#17200D"/>
+    <circle cx="105" cy="70" r="7" fill="#17200D"/>
+    <circle cx="68" cy="110" r="7" fill="#17200D"/>
+    <circle cx="105" cy="110" r="7" fill="#17200D"/>
+    <text x="164" y="84" fill="#F1F4F2" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="4">CONNECT</text>
+    <text x="164" y="112" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">01 / NETWORK C</text>
+    <line x1="36" y1="183" x2="624" y2="183" stroke="#363A3E" stroke-width="2"/>
+    <text x="36" y="226" fill="#B7F24A" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">PEERS FORM AN OPEN “C”</text>
+    <text x="36" y="258" fill="#C5CCCA" font-family="Inter, Arial, sans-serif" font-size="16">Four people connected around a shared space.</text>
+    <text x="36" y="286" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">Keeps the familiar four-node idea and adds a monogram.</text>
+  </g>
+
+  <!-- Concept 2 -->
+  <g transform="translate(776 220)">
+    <rect width="660" height="350" rx="24" fill="#191C1E" stroke="#363A3E" stroke-width="2"/>
+    <rect x="36" y="38" width="104" height="104" rx="28" fill="#B7F24A"/>
+    <g fill="none" stroke="#17200D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62 72c0-10 7-17 17-17h3c10 0 17 7 17 17v37c0 10-7 17-17 17h-3c-10 0-17-7-17-17z"/>
+      <path d="M84 72c0-10 7-17 17-17h3c10 0 17 7 17 17v37c0 10-7 17-17 17h-3c-10 0-17-7-17-17z"/>
+    </g>
+    <text x="164" y="84" fill="#F1F4F2" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="4">CONNECT</text>
+    <text x="164" y="112" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">02 / LINKED LOOPS</text>
+    <line x1="36" y1="183" x2="624" y2="183" stroke="#363A3E" stroke-width="2"/>
+    <text x="36" y="226" fill="#B7F24A" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">TWO LOOPS, ONE LINK</text>
+    <text x="36" y="258" fill="#C5CCCA" font-family="Inter, Arial, sans-serif" font-size="16">A direct symbol for relationships and collaboration.</text>
+    <text x="36" y="286" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">Compact, friendly, and easy to recognize at small sizes.</text>
+  </g>
+
+  <!-- Concept 3 -->
+  <g transform="translate(64 610)">
+    <rect width="660" height="350" rx="24" fill="#191C1E" stroke="#363A3E" stroke-width="2"/>
+    <rect x="36" y="38" width="104" height="104" rx="28" fill="#B7F24A"/>
+    <g fill="none" stroke="#17200D" stroke-width="8" stroke-linecap="round">
+      <path d="M64 68L86 89M112 68L90 89M64 115L86 93M112 115L91 93"/>
+    </g>
+    <circle cx="64" cy="68" r="8" fill="#17200D"/>
+    <circle cx="112" cy="68" r="8" fill="#17200D"/>
+    <circle cx="64" cy="115" r="8" fill="#17200D"/>
+    <circle cx="112" cy="115" r="8" fill="#17200D"/>
+    <circle cx="88" cy="91" r="11" fill="#17200D" stroke="#B7F24A" stroke-width="4"/>
+    <text x="164" y="84" fill="#F1F4F2" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="4">CONNECT</text>
+    <text x="164" y="112" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">03 / COMMON GROUND</text>
+    <line x1="36" y1="183" x2="624" y2="183" stroke="#363A3E" stroke-width="2"/>
+    <text x="36" y="226" fill="#B7F24A" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">MANY PATHS, ONE CENTER</text>
+    <text x="36" y="258" fill="#C5CCCA" font-family="Inter, Arial, sans-serif" font-size="16">Different students meet through shared interests.</text>
+    <text x="36" y="286" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">A clear community mark with a strong central point.</text>
+  </g>
+
+  <!-- Concept 4 -->
+  <g transform="translate(776 610)">
+    <rect width="660" height="350" rx="24" fill="#191C1E" stroke="#363A3E" stroke-width="2"/>
+    <rect x="36" y="38" width="104" height="104" rx="28" fill="#B7F24A"/>
+    <path d="M58 112V94c0-18 13-32 30-32s30 14 30 32v18" fill="none" stroke="#17200D" stroke-width="8" stroke-linecap="round"/>
+    <path d="M52 112h72" fill="none" stroke="#17200D" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="88" cy="61" r="6" fill="#17200D"/>
+    <text x="164" y="84" fill="#F1F4F2" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="4">CONNECT</text>
+    <text x="164" y="112" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">04 / THE BRIDGE</text>
+    <line x1="36" y1="183" x2="624" y2="183" stroke="#363A3E" stroke-width="2"/>
+    <text x="36" y="226" fill="#B7F24A" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">A BRIDGE BETWEEN IDEAS</text>
+    <text x="36" y="258" fill="#C5CCCA" font-family="Inter, Arial, sans-serif" font-size="16">Connects people, disciplines, and opportunities.</text>
+    <text x="36" y="286" fill="#929A9D" font-family="Inter, Arial, sans-serif" font-size="14">A steady, welcoming symbol for the campus community.</text>
+  </g>
+
+  <text x="64" y="1000" fill="#6F787B" font-family="Inter, Arial, sans-serif" font-size="13">CONCEPTS ONLY · NO OPTION HAS BEEN APPLIED TO THE WEBSITE</text>
+</svg>

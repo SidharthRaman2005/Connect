@@ -16,8 +16,8 @@
   background: var(--surface);
 }
 .app-brand { display: inline-flex; align-items: center; gap: 12px; padding: 0 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.18em; }
-.app-brand__mark { display: grid; width: 28px; height: 28px; grid-template-columns: repeat(2, 8px); grid-template-rows: repeat(2, 8px); gap: 4px; place-content: center; border-radius: 9px; background: var(--accent); }
-.app-brand__mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-contrast); }
+.app-brand__mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: var(--accent); color: var(--accent-contrast); }
+.brand-mark__symbol { display: block; width: 76%; height: 76%; }
 
 .app-nav { display: grid; gap: 5px; margin-top: 52px; }
 .app-nav__item { display: flex; align-items: center; gap: 14px; border-radius: var(--radius-sm); padding: 12px 14px; color: var(--muted); font-size: 14px; font-weight: 700; transition: background 0.15s ease, color 0.15s ease; }

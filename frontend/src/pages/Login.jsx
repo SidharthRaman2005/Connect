@@ -3,6 +3,7 @@ import { GoogleLogin } from "@react-oauth/google";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useTheme } from "../theme/ThemeProvider";
+import BrandMark from "../components/BrandMark";
 
 const FEATURES = [
   { icon: "⌕", title: "Find your people", text: "Discover students who share your interests, skills and ambitions." },
@@ -53,7 +54,7 @@ export default function Login() {
       <section className="auth-card">
         <div>
           <div className="auth-brand" aria-label="Connect">
-            <span className="auth-brand__mark" aria-hidden="true"><i /><i /><i /><i /></span>
+            <span className="auth-brand__mark"><BrandMark /></span>
             <span>CONNECT</span>
           </div>
           <p className="auth-eyebrow">VIT-AP COMMUNITY</p>

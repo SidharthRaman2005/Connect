@@ -340,8 +340,7 @@ img { display: block; max-width: 100%; }
   padding: 24px 0;
 }
 .auth-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 42px; font-size: 15px; font-weight: 800; letter-spacing: 0.16em; }
-.auth-brand__mark { display: grid; width: 30px; height: 30px; grid-template-columns: repeat(2, 8px); grid-template-rows: repeat(2, 8px); gap: 4px; place-content: center; border-radius: 9px; background: var(--accent); }
-.auth-brand__mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-contrast); }
+.auth-brand__mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: var(--accent); color: var(--accent-contrast); }
 .auth-eyebrow { margin-bottom: 16px; color: var(--accent-ink); font-size: 11px; font-weight: 800; letter-spacing: 0.18em; }
 .auth-card h1 { margin-bottom: 20px; font-size: clamp(44px, 5.4vw, 68px); line-height: 0.98; letter-spacing: -0.045em; }
 .auth-subtitle { max-width: 440px; margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
