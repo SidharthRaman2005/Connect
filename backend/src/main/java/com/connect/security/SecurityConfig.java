@@ -10,13 +10,16 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.core.annotation.Order;
 
 /**
  * Stateless, JWT-based security.
  *
  * <p>No server sessions and no CSRF (the API is token-based, not cookie-based).
- * Public endpoints: Google sign-in, logout, and health. Everything else
- * requires a valid session JWT, validated by {@link JwtAuthenticationFilter}.
+ * Public endpoints: Google sign-in, logout, and {@code /api/health}. Actuator
+ * is handled by a separate higher-precedence chain (see ActuatorSecurityConfig).
+ * Everything else requires a valid session JWT, validated by
+ * {@link JwtAuthenticationFilter}.
  */
 @Configuration
 @EnableWebSecurity
@@ -38,6 +41,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    @Order(2)
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
@@ -47,7 +51,7 @@ public class SecurityConfig {
                     auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                             .requestMatchers("/api/auth/google", "/api/auth/logout").permitAll()
                             .requestMatchers("/ws/chat").permitAll()
-                            .requestMatchers("/api/health", "/actuator/health", "/actuator/info").permitAll()
+                            .requestMatchers("/api/health").permitAll()
                             .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll();
                     // In production these controllers do not exist. Permit the unmatched
                     // path through so callers receive a genuine 404, not an auth 401.

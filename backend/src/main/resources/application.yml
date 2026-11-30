@@ -64,7 +64,8 @@ app:
     jwt-secret: ${JWT_SECRET:}
     jwt-expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
 
-# Expose a minimal set of actuator endpoints; health is handy for probes.
+# Actuator is deliberately minimal. The prod profile narrows this further to
+# health only and binds it to a separate internal port (see application-prod.yml).
 management:
   endpoints:
     web:
@@ -72,4 +73,5 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: always
+      # Never leak infrastructure details through the public health probe.
+      show-details: never

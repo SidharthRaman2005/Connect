@@ -4,14 +4,22 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.boot.env.YamlPropertySourceLoader;
+import org.springframework.core.env.PropertySource;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.io.IOException;
+import java.util.List;
+
 import com.connect.config.WebConfig;
 
 @SpringBootTest(properties = {
@@ -63,5 +71,32 @@ class ProductionConfigurationTest {
     void corsRejectsWildcardConfiguration() {
         assertThrows(IllegalArgumentException.class,
                 () -> new WebConfig(new String[] {"*"}, "uploads"));
+    }
+
+    @Test
+    void productionActuatorConfigExposesOnlyHealthAndBindsToLoopbackPort() throws IOException {
+        List<PropertySource<?>> sources = new YamlPropertySourceLoader()
+                .load("application-prod", new ClassPathResource("application-prod.yml"));
+        org.springframework.util.PropertyPlaceholderHelper helper =
+                new org.springframework.util.PropertyPlaceholderHelper("${", "}", ":", false);
+
+        String exposure = value(sources, "management.endpoints.web.exposure.include");
+        String details = value(sources, "management.endpoint.health.show-details");
+        String port = helper.replacePlaceholders(value(sources, "management.server.port"), key -> null);
+        String address = helper.replacePlaceholders(value(sources, "management.server.address"), key -> null);
+
+        assertEquals("health", exposure, "Only health should be exposed in production");
+        assertEquals("never", details, "Health details must be hidden in production");
+        assertEquals("9090", port, "Actuator must use a separate management port");
+        assertEquals("127.0.0.1", address, "Actuator must bind to loopback only");
+    }
+
+    private static String value(List<PropertySource<?>> sources, String key) {
+        return sources.stream()
+                .map(source -> source.getProperty(key))
+                .filter(value -> value != null)
+                .map(String::valueOf)
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Missing property: " + key));
     }
 }
