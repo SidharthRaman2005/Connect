@@ -185,11 +185,12 @@
    ============================================================ */
 .connections-page { max-width: 1040px; margin: 0 auto; }
 .connection-section { margin-top: 32px; }
+.connection-section + .connection-section { border-top: 1px solid var(--border); padding-top: 24px; }
 .connection-section__heading { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .connection-section__heading h2 { margin: 0; font-size: 18px; }
 .connection-section__heading span { display: grid; min-width: 24px; height: 24px; place-items: center; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11px; font-weight: 800; }
 .connection-list { display: grid; }
-.connection-row { display: flex; min-width: 0; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); padding: 13px 4px; }
+.connection-row { display: flex; min-width: 0; align-items: center; gap: 14px; padding: 13px 4px; }
 .connection-row > img, .connection-row__avatar { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; }
 .connection-row__avatar { display: grid; place-items: center; background: var(--accent); color: var(--accent-contrast); font-weight: 800; }
 .connection-row__info { min-width: 0; flex: 1; }
@@ -198,7 +199,7 @@
 .connection-row__info a:hover { color: var(--accent-ink); }
 .connection-row__info small { margin-top: 3px; color: var(--muted); font-size: 12px; }
 .connection-row__actions { display: flex; align-items: center; gap: 8px; }
-.connection-empty { border-bottom: 1px solid var(--border); padding: 18px 4px; color: var(--muted); font-size: 13px; }
+.connection-empty { padding: 18px 4px; color: var(--muted); font-size: 13px; }
 
 /* ============================================================
    Collabs
