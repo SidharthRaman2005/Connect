@@ -9,8 +9,6 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
-  flyway:
-    enabled: false
 
 # Auth config for the test context (the test application.yml fully overrides
 # the main one, so these must be repeated here).

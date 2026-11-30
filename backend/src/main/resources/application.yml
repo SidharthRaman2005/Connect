@@ -22,18 +22,13 @@ spring:
 
   jpa:
     hibernate:
-      # Development convenience only. The prod profile overrides this with validate.
+      # Dev convenience: Hibernate creates/updates tables from entities.
       ddl-auto: update
     properties:
       hibernate:
         format_sql: true
     open-in-view: false
     show-sql: false
-  flyway:
-    # Existing installations are adopted at the current-schema baseline, then
-    # receive any later versioned migrations. Empty databases run the baseline.
-    baseline-on-migrate: true
-    baseline-version: 2026112401
 
 server:
   port: 8080

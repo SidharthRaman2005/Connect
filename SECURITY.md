@@ -12,8 +12,6 @@ Required production configuration:
 | `DB_URL` | PostgreSQL JDBC URL |
 | `DB_USERNAME` | Least-privilege `connect_app` runtime role |
 | `DB_PASSWORD` | Password for `connect_app` |
-| `DB_MIGRATION_USERNAME` | Flyway migration role, normally `connect_owner` |
-| `DB_MIGRATION_PASSWORD` | Password for the Flyway migration role |
 | `GOOGLE_CLIENT_ID` | Google OAuth web client ID ending in `.apps.googleusercontent.com` |
 | `APP_CORS_ALLOWED_ORIGINS` | Comma-separated exact production origins; `*` is rejected |
 

@@ -51,16 +51,6 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Versioned database schema changes; production never relies on Hibernate DDL. -->
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-database-postgresql</artifactId>
-        </dependency>
-
         <!-- Loads a local .env file into the Spring Environment (dev convenience) -->
         <dependency>
             <groupId>me.paulschwarz</groupId>

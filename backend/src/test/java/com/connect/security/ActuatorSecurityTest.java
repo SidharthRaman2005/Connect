@@ -14,9 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
  * Verifies that the actuator chain keeps health reachable while denying every
  * other actuator endpoint, and that health never exposes detail data.
  */
-@SpringBootTest(properties = {
-        "spring.flyway.enabled=false"
-})
+@SpringBootTest
 @AutoConfigureMockMvc
 class ActuatorSecurityTest {
 
