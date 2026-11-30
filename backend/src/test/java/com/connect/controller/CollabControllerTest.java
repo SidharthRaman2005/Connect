@@ -30,7 +30,7 @@ import com.connect.service.JwtService;
 class CollabControllerTest {
 
     private static final String POST_BODY =
-            "{\"title\":\"%s\",\"description\":\"d\",\"type\":\"PROJECT\"}";
+            "{\"title\":\"%s\",\"description\":\"d\",\"type\":\"PROJECT\",\"requiredPeople\":1}";
 
     @Autowired
     private MockMvc mockMvc;

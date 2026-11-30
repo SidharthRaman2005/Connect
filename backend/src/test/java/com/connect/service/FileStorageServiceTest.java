@@ -5,6 +5,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -13,6 +18,16 @@ import org.springframework.mock.web.MockMultipartFile;
 import com.connect.exception.BadRequestException;
 
 class FileStorageServiceTest {
+
+    private static byte[] tinyPng() {
+        BufferedImage image = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        try (ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            ImageIO.write(image, "png", bytes);
+            return bytes.toByteArray();
+        } catch (IOException e) {
+            throw new AssertionError("Could not create test PNG", e);
+        }
+    }
 
     @TempDir
     Path tempDir;
@@ -24,7 +39,7 @@ class FileStorageServiceTest {
     @Test
     void storesImageAndReturnsPublicPath() {
         MockMultipartFile image =
-                new MockMultipartFile("file", "p.png", "image/png", new byte[] {1, 2, 3, 4});
+                new MockMultipartFile("file", "p.png", "image/png", tinyPng());
 
         String url = service().storeProfilePicture(image);
 

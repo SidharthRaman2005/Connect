@@ -11,6 +11,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.nio.file.Path;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -43,6 +48,16 @@ class ProfileControllerTest {
 
     @TempDir
     static Path uploadsDir;
+
+    private static byte[] tinyPng() {
+        BufferedImage image = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        try (ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            ImageIO.write(image, "png", bytes);
+            return bytes.toByteArray();
+        } catch (IOException e) {
+            throw new AssertionError("Could not create test PNG", e);
+        }
+    }
 
     @DynamicPropertySource
     static void uploadsProperty(DynamicPropertyRegistry registry) {
@@ -200,7 +215,7 @@ class ProfileControllerTest {
         Student me = save("me-pic", ProfileVisibility.PUBLIC);
         String token = tokenFor(me);
         MockMultipartFile image =
-                new MockMultipartFile("file", "p.png", "image/png", new byte[] {1, 2, 3, 4});
+                new MockMultipartFile("file", "p.png", "image/png", tinyPng());
 
         mockMvc.perform(multipart("/api/profile/me/picture").file(image)
                         .header("Authorization", "Bearer " + token))
@@ -228,7 +243,7 @@ class ProfileControllerTest {
     @Test
     void uploadPictureRequiresAuth() throws Exception {
         MockMultipartFile image =
-                new MockMultipartFile("file", "p.png", "image/png", new byte[] {1, 2, 3});
+                new MockMultipartFile("file", "p.png", "image/png", tinyPng());
 
         mockMvc.perform(multipart("/api/profile/me/picture").file(image))
                 .andExpect(status().isUnauthorized());

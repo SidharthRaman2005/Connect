@@ -18,4 +18,13 @@ public record AuthProperties(
         String allowedEmailDomain,
         String jwtSecret,
         long jwtExpirationSeconds) {
+
+    /** Do not expose key material if this configuration object is logged. */
+    @Override
+    public String toString() {
+        return "AuthProperties[googleClientId=" + googleClientId
+                + ", allowedEmailDomain=" + allowedEmailDomain
+                + ", jwtSecret=<redacted>"
+                + ", jwtExpirationSeconds=" + jwtExpirationSeconds + "]";
+    }
 }

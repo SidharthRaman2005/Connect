@@ -17,9 +17,10 @@ import com.connect.config.WebConfig;
 @SpringBootTest(properties = {
         "DB_URL=jdbc:h2:mem:prod-config-test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL",
         "DB_USERNAME=sa",
-        "DB_PASSWORD=",
+        "DB_PASSWORD=test-db-password",
         "DB_MIGRATION_USERNAME=sa",
-        "DB_MIGRATION_PASSWORD=",
+        "DB_MIGRATION_PASSWORD=test-migration-password",
+        "JWT_SECRET=test-jwt-secret-with-at-least-32-characters",
         "GOOGLE_CLIENT_ID=test-client.apps.googleusercontent.com",
         "APP_CORS_ALLOWED_ORIGINS=https://app.example.edu",
         "spring.datasource.driver-class-name=org.h2.Driver",

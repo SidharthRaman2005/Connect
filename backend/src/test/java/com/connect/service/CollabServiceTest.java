@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Optional;
+import java.time.Instant;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -55,6 +56,7 @@ class CollabServiceTest {
     private CollabPost post(Long id, Student owner, CollabStatus status) {
         CollabPost p = new CollabPost(owner, "Title", "desc", CollabType.PROJECT);
         ReflectionTestUtils.setField(p, "id", id);
+        ReflectionTestUtils.setField(p, "createdAt", Instant.now());
         p.setStatus(status);
         return p;
     }
@@ -108,6 +110,7 @@ class CollabServiceTest {
     void acceptByNonOwnerIsForbidden() {
         CollabPost p = post(9L, student(2L), CollabStatus.OPEN);
         when(requestRepository.findById(5L)).thenReturn(Optional.of(req(5L, p, student(1L), CollabRequestStatus.PENDING)));
+        when(postRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(p));
 
         assertThatThrownBy(() -> collabService.accept(3L, 5L))
                 .isInstanceOf(ForbiddenException.class);
@@ -119,6 +122,7 @@ class CollabServiceTest {
         CollabRequest r = req(5L, p, student(2L), CollabRequestStatus.PENDING);
         r.setSeen(true);
         when(requestRepository.findById(5L)).thenReturn(Optional.of(r));
+        when(postRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(p));
         when(requestRepository.save(any(CollabRequest.class))).thenAnswer(inv -> inv.getArgument(0));
 
         CollabRequestDto dto = collabService.accept(1L, 5L);
@@ -138,7 +142,7 @@ class CollabServiceTest {
     @Test
     void feedTagsViewerRelation() {
         Student me = student(1L);
-        when(postRepository.findTop50ByStatusOrderByCreatedAtDesc(CollabStatus.OPEN))
+        when(postRepository.findByStatusInOrderByCreatedAtDesc(any()))
                 .thenReturn(List.of(post(9L, me, CollabStatus.OPEN), post(10L, student(2L), CollabStatus.OPEN)));
         when(requestRepository.findByApplicantId(1L)).thenReturn(List.of());
 

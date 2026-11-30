@@ -92,6 +92,9 @@ The production profile disables dummy data and `/api/dev/**`, uses
 `ddl-auto: validate`, and hides actuator health details. Schema changes happen
 through Flyway migrations, not Hibernate startup DDL.
 
+See [SECURITY.md](SECURITY.md) for the required production environment
+variables, startup secret validation, and secret-manager injection guidance.
+
 Health check: `http://localhost:8080/api/health`
 
 ## Frontend

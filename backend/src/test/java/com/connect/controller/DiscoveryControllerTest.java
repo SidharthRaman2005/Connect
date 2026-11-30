@@ -71,7 +71,7 @@ class DiscoveryControllerTest {
 
     private List<Long> idsIn(String jsonArray) throws Exception {
         List<Long> ids = new ArrayList<>();
-        for (JsonNode node : objectMapper.readTree(jsonArray)) {
+        for (JsonNode node : objectMapper.readTree(jsonArray).get("content")) {
             ids.add(node.get("id").asLong());
         }
         return ids;
