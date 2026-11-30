@@ -643,7 +643,7 @@
 .discover-card:nth-child(6), .collab-card:nth-child(6) { animation-delay: 225ms; }
 
 .profile-view { overflow: visible; border: 0; border-radius: 0; background: transparent; }
-.profile-view__banner { overflow: hidden; border: 0; border-radius: 20px; background: linear-gradient(120deg, var(--surface-raised), var(--surface)); }
+.profile-view__banner { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-raised); }
 .profile-view__stats { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .profile-stat { border-right: 0; }
 .profile-stat + .profile-stat { border-left: 1px solid var(--border); }
@@ -679,105 +679,14 @@
 .app-theme-toggle, .notification-bell__trigger, .inbox-profile-link { transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
 .app-theme-toggle:hover, .notification-bell__trigger:hover { transform: translateY(-1px); }
 
-/* Refined shell dividers: softer than a flat border while retaining clear layout edges. */
-.app-sidebar {
-  position: sticky;
-  isolation: isolate;
-  border-right: 0;
-}
-.app-sidebar > * { position: relative; z-index: 1; }
-.app-sidebar::after {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, var(--border) 14%, color-mix(in srgb, var(--accent) 28%, var(--border)) 50%, var(--border) 86%, transparent);
-  pointer-events: none;
-  content: "";
-}
-.app-sidebar__footer {
-  position: relative;
-  border-top: 0;
-}
-.app-sidebar__footer::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border) 18%, color-mix(in srgb, var(--accent) 24%, var(--border)) 50%, var(--border) 82%, transparent);
-  content: "";
-}
-.app-topbar {
-  position: relative;
-  border-bottom: 0;
-}
-.app-topbar::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border) 12%, color-mix(in srgb, var(--accent) 24%, var(--border)) 50%, var(--border) 88%, transparent);
-  content: "";
-}
-.app-nav__item--active {
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-.app-sidebar::after {
-  background-image:
-    linear-gradient(180deg, transparent, var(--border) 14%, color-mix(in srgb, var(--accent) 28%, var(--border)) 50%, var(--border) 86%, transparent),
-    linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent) 36%, color-mix(in srgb, var(--accent) 88%, white) 50%, color-mix(in srgb, var(--accent) 45%, transparent) 64%, transparent);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 100% 22%;
-  background-position: center, 0 -28%;
-  animation: nav-border-light-vertical 6s ease-in-out infinite;
-}
-.app-sidebar__footer::before,
-.app-topbar::after,
-.app-mobile-nav::after {
-  background-image:
-    linear-gradient(90deg, transparent, var(--border) 12%, color-mix(in srgb, var(--accent) 24%, var(--border)) 50%, var(--border) 88%, transparent),
-    linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent) 36%, color-mix(in srgb, var(--accent) 88%, white) 50%, color-mix(in srgb, var(--accent) 45%, transparent) 64%, transparent);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 24% 100%;
-  background-position: center, -32% 0;
-  animation: nav-border-light-horizontal 7s ease-in-out infinite;
-}
-.app-sidebar__footer::before { animation-delay: 1.6s; }
-@keyframes nav-border-light-horizontal {
-  0%, 12% { background-position: center, -32% 0; }
-  88%, 100% { background-position: center, 132% 0; }
-}
-@keyframes nav-border-light-vertical {
-  0%, 12% { background-position: center, 0 -28%; }
-  88%, 100% { background-position: center, 0 128%; }
-}
+/* Highlight only the shell dividers in the same lime as the primary actions. */
+/* .app-sidebar { border-right: 1px solid var(--accent); } */
+.app-sidebar__footer { border-top: 2px solid var(--accent); }
+/* .app-topbar { border-bottom: 1px solid var(--accent); } */
+.app-nav__item--active { box-shadow: none; }
 
 @media (max-width: 900px) {
-  .app-mobile-nav {
-    position: relative;
-    border-bottom: 0;
-  }
-  .app-mobile-nav::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border) 12%, color-mix(in srgb, var(--accent) 24%, var(--border)) 50%, var(--border) 88%, transparent);
-    content: "";
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .app-sidebar::after,
-  .app-sidebar__footer::before,
-  .app-topbar::after,
-  .app-mobile-nav::after {
-    animation: none;
-  }
+  .app-mobile-nav { border-bottom: 2px solid var(--accent); }
 }
 
 @keyframes card-enter {
