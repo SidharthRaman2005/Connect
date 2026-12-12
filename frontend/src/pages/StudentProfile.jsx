@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, hasLocalMedia, resolveMediaUrl } from "../lib/api";
 import { useToast } from "../components/ToastProvider";
 
-const CATEGORY_LABELS = { SKILL: "Skills", INTEREST: "Interests", CLUB: "Clubs" };
+const CATEGORY_LABELS = { SKILL: "Skills", INTEREST: "Interests", CLUB: "Clubs & Chapters" };
 const CATEGORY_ICONS = { SKILL: "◆", INTEREST: "✦", CLUB: "◎" };
 
 /** Another student's public profile, by id. Private (403) and missing (404) profiles are surfaced. */

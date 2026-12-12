@@ -67,12 +67,27 @@ public class TagSeeder implements ApplicationRunner {
                     "Travel", "Gaming", "Cooking", "Volunteering",
                     "Environment & Sustainability", "Astronomy"),
             TagCategory.CLUB, List.of(
-                    "Coding Club", "Google Developer Student Club", "IEEE",
-                    "Robotics Club", "Entrepreneurship Cell", "Cultural Club",
-                    "Music Club", "Dance Club", "Drama & Theatre Club",
-                    "Photography Club", "Film Club", "Fine Arts Club",
-                    "Literary Club", "Debate Society", "Quiz Club", "Sports Club",
-                    "Fitness Club", "NSS", "NCC", "Social Service Club"));
+                    // Technical clubs & chapters
+                    "ACM Student Chapter", "NextGen Cloud Club",
+                    "GeeksforGeeks VIT-AP Student Chapter", "SEDS Aurora",
+                    "Uddeshya Club", "Photon Club", "WiOS – Women in Open Source",
+                    "Machine Learning Club (MLC)", "Be A Nerd", "Innovators Quest Club",
+                    "Null Chapter", "Open Source Community – VIT-AP",
+                    "Computer Society of India (CSI)", "VIT-AP IEEE Student Branch",
+                    "Institution of Engineers (IEI) Students' Chapter",
+                    // Non-technical clubs
+                    "Rotaract Club", "SPIC MACAY Heritage Club", "Anchoring Club",
+                    "Western Music Club", "Indian Classical Music Club (ICMC)", "Knit",
+                    "Beat The Heat Dance Club", "Book Buzz Club", "Otaku Haven Club",
+                    "Kalki Personality Development Club", "Photography Club – VIT-AP",
+                    "ELA Club", "Think and Thrive", "DIY Club",
+                    // Regional associations
+                    "Malayalam Association", "Namma Karunadu Kannada Association",
+                    "Bengali Association: Bongojo", "Chaitra Telugu Association",
+                    "Semmozhi Tamil Mandram", "Haryana Association",
+                    // Previously catalogued clubs
+                    "Coding Club", "Google Developer Groups",
+                    "IEEE"));
 
     private final TagRepository tagRepository;
 

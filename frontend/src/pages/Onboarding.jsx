@@ -6,7 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 const CATEGORIES = [
   { key: "SKILL", label: "Skills", hint: "What can you build or contribute?" },
   { key: "INTEREST", label: "Interests", hint: "What do you enjoy exploring?" },
-  { key: "CLUB", label: "Clubs", hint: "Which communities are you part of?" },
+  { key: "CLUB", label: "Clubs & Chapters", hint: "Which communities are you part of?" },
 ];
 
 export default function Onboarding() {
@@ -165,7 +165,7 @@ export default function Onboarding() {
               <div className="tag-suggestions">
                 {suggestions.map((tag) => (
                   <button type="button" key={tag.id} onClick={() => { toggleTag(tag.id); setQuery(""); }}>
-                    <span>{tag.name}</span><small>{tag.category.toLowerCase()}</small>
+                    <span>{tag.name}</span><small>{tag.category === "CLUB" ? "clubs & chapters" : tag.category.toLowerCase()}</small>
                   </button>
                 ))}
               </div>

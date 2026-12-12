@@ -8,7 +8,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 const CATEGORIES = [
   { key: "SKILL", label: "Skills", hint: "e.g. Python, Guitar, Public Speaking" },
   { key: "INTEREST", label: "Interests", hint: "e.g. Music, Sports, Photography" },
-  { key: "CLUB", label: "Clubs", hint: "e.g. Dance Club, IEEE, NSS" },
+  { key: "CLUB", label: "Clubs & Chapters", hint: "e.g. ACM Student Chapter, Rotaract Club, NSS" },
 ];
 const MAX_SUGGESTIONS = 8;
 

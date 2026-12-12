@@ -145,7 +145,7 @@ export default function Search() {
             <div className="search-tag-suggestions">
               {tagSuggestions.map((tag) => (
                 <button type="button" key={tag.id} onClick={() => addTag(tag.id)}>
-                  <strong>{tag.name}</strong><small>{tag.category}</small>
+                  <strong>{tag.name}</strong><small>{tag.category === "CLUB" ? "Clubs & Chapters" : `${tag.category.charAt(0)}${tag.category.slice(1).toLowerCase()}`}</small>
                 </button>
               ))}
             </div>
