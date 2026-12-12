@@ -526,7 +526,6 @@ export default function Chat() {
             </div>
 
             <form onSubmit={sendMessage} className="inbox-composer">
-              <Link className="inbox-composer__add" to="/discover" aria-label="Find people to chat with">+</Link>
               <input value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={2000}
                 placeholder="Start typing…" aria-label="Message" />
               <button type="submit" aria-label="Send message" disabled={!draft.trim() || socketState !== "connected"}>
