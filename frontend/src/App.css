@@ -420,8 +420,8 @@
 .profile-tags-field__none { color: var(--muted); font-size: 12px; }
 .profile-tags-field .suggestions { margin-top: 0; }
 
-.profile-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--border); padding-top: 26px; }
-.profile-footer__status { color: var(--muted); font-size: 13px; }
+.profile-footer { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid var(--border); padding-top: 26px; }
+.profile-footer__status { max-width: 70%; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .profile-footer__status.is-success { color: var(--success); }
 .profile-footer__status.is-error { color: var(--danger); }
 
@@ -577,7 +577,14 @@
 
 /* Safety, richer blog actions, and remaining collab management controls. */
 .user-safety-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-.blocked-user-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding: 10px 0; }
+.blocked-users-section { margin-top: 36px; border-top: 1px solid var(--border); padding-top: 28px; }
+.blocked-users-section .profile-section__head { display: grid; align-items: start; gap: 8px; margin-bottom: 14px; }
+.blocked-users-section .profile-section__head h2 { font-size: 19px; }
+.blocked-users-section .profile-section__head span { max-width: 640px; line-height: 1.55; text-align: left; }
+.blocked-users-section .profile-section__body { gap: 0; margin-top: 0; }
+.blocked-users-section .connection-empty { margin: 0; padding: 10px 0 0; }
+.blocked-user-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding: 12px 0; }
+.blocked-user-row:last-child { border-bottom: 0; }
 .blog-search-row { display: flex; gap: 10px; margin: 22px 0; }
 .blog-search-row input { flex: 1; min-width: 120px; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text); background: var(--surface); }
 
