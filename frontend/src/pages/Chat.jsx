@@ -349,21 +349,17 @@ export default function Chat() {
       `${conversation.other?.name || ""} ${conversation.other?.branch || ""}`.toLowerCase().includes(query));
   }, [conversationSearch, conversations]);
 
-  const statusLabel = (socketState === "connected" ? "Connected"
-    : socketState === "offline" ? "Disconnected" : "Reconnecting");
-
   return (
     <main className="inbox-page">
       <header className="inbox-header">
         <div>
-          <p className="page-eyebrow">CHAT</p>
-          <h1>Messages</h1>
+          <p className="page-eyebrow">DASHBOARD · CHAT</p>
+          <h1>Chat</h1>
         </div>
         <div className="inbox-header__actions">
-          <span className={`inbox-status${socketState === "offline" ? " is-offline" : ""}`}>{statusLabel}</span>
           {socketState === "offline" && (
             <button className="btn btn--sm btn--secondary" type="button" onClick={retryConnection}>
-              Retry {attempt > 0 && `(${attempt})`}
+              Reconnect {attempt > 0 && `(${attempt})`}
             </button>
           )}
         </div>
@@ -378,7 +374,7 @@ export default function Chat() {
       <div className="inbox-layout">
         <aside className="inbox-sidebar" aria-label="Conversations">
           <div className="inbox-sidebar__heading">
-            <h2>Chats</h2>
+            <h2>All Chat</h2>
             <span>{conversations.length}</span>
           </div>
           <label className="inbox-search">
@@ -386,7 +382,7 @@ export default function Chat() {
             <input
               value={conversationSearch}
               onChange={(event) => setConversationSearch(event.target.value)}
-              placeholder="Search conversations"
+              placeholder="Search"
               aria-label="Search conversations"
             />
           </label>
@@ -415,6 +411,11 @@ export default function Chat() {
                       {conversation.lastMessage || conversation.other.branch || "Start a conversation"}
                     </span>
                   </span>
+                  {conversation.lastMessageAt && (
+                    <span className="inbox-conversation__time">
+                      {new Date(conversation.lastMessageAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                    </span>
+                  )}
                   {conversation.muted && <span className="inbox-muted-icon" title="Muted" aria-label="Muted">◐</span>}
                   {conversation.archived && <span className="inbox-muted-icon" title="Archived" aria-label="Archived">▣</span>}
                   {conversation.unreadCount > 0 && (
@@ -457,8 +458,10 @@ export default function Chat() {
               <div className="inbox-chat__identity">
                 <strong>{selected.other.name || "Student"}</strong>
                 <div className="inbox-muted">
-                  {[selected.other.branch, selected.other.batch && `Batch ${selected.other.batch}`]
-                    .filter(Boolean).join(" · ")}
+                  {selected.lastMessageAt
+                    ? `Last seen ${new Date(selected.lastMessageAt).toLocaleString([], { hour: "numeric", minute: "2-digit" })}`
+                    : [selected.other.branch, selected.other.batch && `Batch ${selected.other.batch}`]
+                        .filter(Boolean).join(" · ")}
                 </div>
               </div>
               <div className="inbox-chat__actions">
@@ -523,9 +526,12 @@ export default function Chat() {
             </div>
 
             <form onSubmit={sendMessage} className="inbox-composer">
+              <Link className="inbox-composer__add" to="/discover" aria-label="Find people to chat with">+</Link>
               <input value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={2000}
-                placeholder="Write a message…" aria-label="Message" />
-              <button type="submit" disabled={!draft.trim() || socketState !== "connected"}>Send</button>
+                placeholder="Start typing…" aria-label="Message" />
+              <button type="submit" aria-label="Send message" disabled={!draft.trim() || socketState !== "connected"}>
+                <span aria-hidden="true">➤</span>
+              </button>
             </form>
           </> : (
             <div className="inbox-empty-state">
