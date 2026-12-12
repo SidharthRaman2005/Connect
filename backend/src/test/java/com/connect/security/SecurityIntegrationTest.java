@@ -34,9 +34,10 @@ class SecurityIntegrationTest {
     private JwtService jwtService;
 
     private Student savedStudent() {
+        String unique = java.util.UUID.randomUUID().toString().substring(0, 8);
         Student s = new Student();
-        s.setGoogleId("sec-test-sub");
-        s.setEmail("sec@vitapstudent.ac.in");
+        s.setGoogleId("sec-test-sub-" + unique);
+        s.setEmail("sec-" + unique + "@vitapstudent.ac.in");
         s.setName("Sec Test");
         return studentRepository.save(s);
     }
@@ -55,7 +56,7 @@ class SecurityIntegrationTest {
 
         mockMvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email").value("sec@vitapstudent.ac.in"))
+                .andExpect(jsonPath("$.email").value(student.getEmail()))
                 .andExpect(jsonPath("$.id").value(student.getId()));
     }
 
@@ -77,5 +78,22 @@ class SecurityIntegrationTest {
     @Test
     void healthEndpointIsPublic() throws Exception {
         mockMvc.perform(get("/api/health")).andExpect(status().isOk());
+    }
+
+    @Test
+    void refreshRenewsTokenForAuthenticatedUser() throws Exception {
+        Student student = savedStudent();
+        String token = jwtService.issueToken(student);
+
+        mockMvc.perform(post("/api/auth/refresh").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").isString())
+                .andExpect(jsonPath("$.student.id").value(student.getId()));
+    }
+
+    @Test
+    void refreshRequiresAuthentication() throws Exception {
+        mockMvc.perform(post("/api/auth/refresh"))
+                .andExpect(status().isUnauthorized());
     }
 }

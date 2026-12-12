@@ -53,14 +53,16 @@ app:
   auth:
     google-client-id: ${GOOGLE_CLIENT_ID:504517063945-pno4gnbnrtf74av9409tvi1am8vglt7t.apps.googleusercontent.com}
     allowed-email-domain: ${ALLOWED_EMAIL_DOMAIN:vitapstudent.ac.in}
-    # HMAC secret for signing session JWTs. If blank, an ephemeral key is
-    # generated at startup (fine for dev, but sessions reset on restart).
-    # Set JWT_SECRET (>= 32 chars) in backend/.env for stable sessions.
+    # HMAC secret for signing session JWTs. If blank, a key is read from (or
+    # created in) jwt-secret-file so sessions survive restarts in development.
+    # Production must supply JWT_SECRET explicitly (>= 32 chars).
     jwt-secret: ${JWT_SECRET:}
-    jwt-expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+    jwt-secret-file: ${JWT_SECRET_FILE:./.jwt-secret}
+    # 30 days by default so normal use rarely needs a fresh Google sign-in.
+    jwt-expiration-seconds: ${JWT_EXPIRATION_SECONDS:2592000}
 
 # Actuator is deliberately minimal. The prod profile narrows this further to
-# health only and binds it to a separate internal port (see application-prod.yml).
+# health only (see application-prod.yml).
 management:
   endpoints:
     web:

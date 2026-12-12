@@ -35,6 +35,21 @@ export function AuthProvider({ children }) {
     setLoading(false);
   }, []);
 
+  // Silently extends the current session without another Google sign-in.
+  const renewSession = useCallback(async () => {
+    try {
+      const response = await api.post("/auth/refresh");
+      if (response?.token) {
+        storeToken(response.token);
+        setAuthToken(response.token);
+      }
+      if (response?.student) setStudent(response.student);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
   const restoreSession = useCallback(async () => {
     const token = readToken();
     if (!token) {
@@ -48,6 +63,8 @@ export function AuthProvider({ children }) {
       const me = await api.get("/auth/me");
       setStudent(me);
       setAuthError(null);
+      // Renew on every app load so an active user stays signed in indefinitely.
+      await renewSession();
     } catch (error) {
       clearSession(
         error.status === 401
@@ -57,7 +74,7 @@ export function AuthProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }, [clearSession]);
+  }, [clearSession, renewSession]);
 
   useEffect(() => {
     // A single 401 (e.g. a transient endpoint error) should not destroy the
@@ -72,6 +89,11 @@ export function AuthProvider({ children }) {
     });
     void Promise.resolve().then(restoreSession);
 
+    // Keep long-open tabs alive without a manual sign-in.
+    const renewal = setInterval(() => {
+      if (readToken()) void renewSession();
+    }, 30 * 60 * 1000);
+
     const handleStorage = (event) => {
       if (event.key === TOKEN_KEY) void restoreSession();
     };
@@ -79,9 +101,10 @@ export function AuthProvider({ children }) {
 
     return () => {
       setUnauthorizedHandler(null);
+      clearInterval(renewal);
       window.removeEventListener("storage", handleStorage);
     };
-  }, [clearSession, restoreSession]);
+  }, [clearSession, renewSession, restoreSession]);
 
   const login = useCallback(async (googleIdToken) => {
     if (!googleIdToken) {

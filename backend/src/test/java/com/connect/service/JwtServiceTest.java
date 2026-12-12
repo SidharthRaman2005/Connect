@@ -5,12 +5,15 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.connect.config.AuthProperties;
 import com.connect.entity.Student;
@@ -33,7 +36,7 @@ class JwtServiceTest {
     @BeforeEach
     void setUp() {
         AuthProperties props = new AuthProperties(
-                "client-id", "vitapstudent.ac.in", SECRET, 3600);
+                "client-id", "vitapstudent.ac.in", SECRET, "./.jwt-secret", 3600);
         jwtService = new JwtService(props);
         key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
     }
@@ -63,6 +66,35 @@ class JwtServiceTest {
         String token = jwtService.issueToken(student);
 
         assertThat(jwtService.parse(token).getPayload().getSubject()).isEqualTo("7");
+    }
+
+    @Test
+    void blankSecretUsesPersistentKeyAcrossRestarts(@TempDir Path tempDir) throws Exception {
+        Path keyFile = tempDir.resolve(".jwt-secret");
+        JwtService first = new JwtService(new AuthProperties("c", "d", "", keyFile.toString(), 3600));
+        JwtService second = new JwtService(new AuthProperties("c", "d", null, keyFile.toString(), 3600));
+
+        Student student = mock(Student.class);
+        when(student.getId()).thenReturn(5L);
+        when(student.getEmail()).thenReturn("persist@vitapstudent.ac.in");
+
+        assertThat(Files.exists(keyFile)).isTrue();
+        assertThat(second.parse(first.issueToken(student)).getPayload().getSubject()).isEqualTo("5");
+    }
+
+    @Test
+    void acceptsTokensSignedByThePersistentFallbackKey(@TempDir Path tempDir) {
+        Path keyFile = tempDir.resolve(".jwt-secret");
+        JwtService fileBased = new JwtService(
+                new AuthProperties("c", "d", "", keyFile.toString(), 3600));
+        JwtService envBased = new JwtService(
+                new AuthProperties("c", "d", SECRET, keyFile.toString(), 3600));
+
+        Student student = mock(Student.class);
+        when(student.getId()).thenReturn(9L);
+        when(student.getEmail()).thenReturn("dual@vitapstudent.ac.in");
+
+        assertThat(envBased.parse(fileBased.issueToken(student)).getPayload().getSubject()).isEqualTo("9");
     }
 
     @Test

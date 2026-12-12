@@ -71,7 +71,7 @@ class ProductionSecretsEnvironmentPostProcessorTest {
     @Test
     void authPropertiesRedactsJwtSecretInToString() {
         String secret = "this-is-a-test-secret-that-must-stay-hidden";
-        String rendered = new AuthProperties("public-client-id", "example.edu", secret, 3600).toString();
+        String rendered = new AuthProperties("public-client-id", "example.edu", secret, "./.jwt-secret", 3600).toString();
 
         assertFalse(rendered.contains(secret));
         assertTrue(rendered.contains("<redacted>"));

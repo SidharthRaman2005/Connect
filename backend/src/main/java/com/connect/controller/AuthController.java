@@ -58,6 +58,13 @@ public class AuthController {
         return StudentDto.from(student);
     }
 
+    /** Silently renews a still-valid session so stays signed in during normal use. */
+    @PostMapping("/refresh")
+    public AuthResponse refresh(@AuthenticationPrincipal AuthenticatedStudent principal) {
+        Student student = studentService.getById(principal.id());
+        return new AuthResponse(jwtService.issueToken(student), false, StudentDto.from(student));
+    }
+
     /**
      * Logout. With stateless JWTs there is no server session to destroy, so the
      * client simply discards its token. The endpoint exists for symmetry and as
