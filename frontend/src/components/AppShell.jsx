@@ -23,6 +23,19 @@ export default function AppShell() {
   const displayName = stripRegistrationNumber(student?.name || "My profile");
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [unreadCollabRequests, setUnreadCollabRequests] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem("connect_sidebar_collapsed") === "true"; }
+    catch { return false; }
+  });
+
+  const toggleSidebar = () => {
+    setCollapsed((current) => {
+      const next = !current;
+      try { localStorage.setItem("connect_sidebar_collapsed", String(next)); }
+      catch { /* ignore storage failures */ }
+      return next;
+    });
+  };
 
   useEffect(() => {
     let active = true;
@@ -52,7 +65,7 @@ export default function AppShell() {
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${collapsed ? " is-collapsed" : ""}`}>
       <aside className="app-sidebar">
         <NavBrand />
         <nav className="app-nav" aria-label="Main navigation">
@@ -64,7 +77,7 @@ export default function AppShell() {
               className={({ isActive }) => `app-nav__item${isActive ? " app-nav__item--active" : ""}`}
             >
               <span aria-hidden="true">{item.icon}</span>
-              {item.label}
+              <span className="app-nav__label">{item.label}</span>
               {item.to === "/chat" && unreadMessages > 0 && (
                 <span className="app-nav__dot" title={`${unreadMessages} unread messages`} aria-label={`${unreadMessages} unread messages`} />
               )}
@@ -75,17 +88,27 @@ export default function AppShell() {
         <div className="app-sidebar__footer">
           <button type="button" className="app-profile-link" onClick={() => navigate("/profile")}>
             <Avatar student={student} initials={initials} size="md" />
-            <span>
+            <span className="app-profile-link__text">
               <strong title={displayName}>{displayName}</strong>
               <small>VIT-AP student</small>
             </span>
           </button>
-          <button type="button" className="app-logout" onClick={handleLogout} aria-label="Sign out" title="Sign out">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-              <path d="M13 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H13" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M10 12h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
+          <div className="app-sidebar__actions">
+            <button type="button" className="app-collapse" onClick={toggleSidebar}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                <path d="M12.5 6 7 12l5.5 6" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18 6l-5.5 6L18 18" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button type="button" className="app-logout" onClick={handleLogout} aria-label="Sign out" title="Sign out">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                <path d="M13 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H13" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M10 12h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -132,7 +155,7 @@ function NavBrand() {
   return (
     <div className="app-brand" aria-label="Connect">
       <span className="app-brand__mark"><BrandMark /></span>
-      <span>CONNECT</span>
+      <span className="app-brand__text">CONNECT</span>
     </div>
   );
 }

@@ -14,6 +14,7 @@
   padding: 30px 18px 22px;
   border-right: 1px solid var(--border);
   background: var(--surface);
+  transition: width 0.22s ease, flex-basis 0.22s ease, padding 0.22s ease;
 }
 .app-brand { display: inline-flex; align-items: center; gap: 12px; padding: 0 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.18em; }
 .app-brand__mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: var(--accent); color: var(--accent-contrast); }
@@ -40,7 +41,24 @@
 .app-logout:hover { transform: translateY(-1px); background: var(--danger-soft); }
 .app-logout:active { transform: translateY(0) scale(.97); }
 
-.app-main { min-width: 0; flex: 1; }
+.app-sidebar__actions { display: flex; align-items: center; gap: 8px; }
+.app-collapse { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 0; background: transparent; color: var(--muted); transition: color 0.15s ease, border-color 0.15s ease; }
+.app-collapse:hover { color: var(--accent-ink); border-color: var(--accent-border); }
+.app-collapse svg { width: 18px; height: 18px; }
+
+.app-shell.is-collapsed .app-sidebar { width: 76px; flex-basis: 76px; padding: 30px 12px 22px; }
+.app-shell.is-collapsed .app-brand { justify-content: center; padding: 0; }
+.app-shell.is-collapsed .app-brand__text,
+.app-shell.is-collapsed .app-nav__label,
+.app-shell.is-collapsed .app-profile-link__text,
+.app-shell.is-collapsed .app-nav__dot { display: none; }
+.app-shell.is-collapsed .app-nav__item { justify-content: center; padding: 12px 0; }
+.app-shell.is-collapsed .app-nav__item > span { width: auto; }
+.app-shell.is-collapsed .app-profile-link { justify-content: center; padding: 4px 0; }
+.app-shell.is-collapsed .app-sidebar__actions { flex-direction: column; justify-content: center; }
+.app-shell.is-collapsed .app-collapse svg { transform: rotate(180deg); }
+
+.app-main { min-width: 0; flex: 1; transition: width 0.22s ease; }
 .app-topbar { display: flex; height: 72px; align-items: center; justify-content: flex-end; border-bottom: 1px solid var(--border); padding: 0 clamp(20px, 4vw, 48px); background: var(--bg); }
 .app-topbar__brand, .app-mobile-nav { display: none; }
 .app-topbar__actions { display: flex; align-items: center; gap: 12px; }

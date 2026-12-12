@@ -86,7 +86,7 @@ public class TagSeeder implements ApplicationRunner {
                     "Bengali Association: Bongojo", "Chaitra Telugu Association",
                     "Semmozhi Tamil Mandram", "Haryana Association",
                     // Previously catalogued clubs
-                    "Coding Club", "Google Developer Groups",
+                     "Google Developer Groups","Microsoft Student Chapter",
                     "IEEE"));
 
     private final TagRepository tagRepository;
