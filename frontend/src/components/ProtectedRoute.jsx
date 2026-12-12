@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useTheme } from "../theme/ThemeProvider";
+import { hasAcceptedTerms } from "../lib/legal";
 
 /**
  * Guards routes that require a signed-in student. While the session is being
@@ -20,7 +21,7 @@ export default function ProtectedRoute({ children }) {
     );
   }
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !hasAcceptedTerms()) {
     return <Navigate to="/" replace state={{ from: location }} />;
   }
 
