@@ -84,6 +84,11 @@ export default function Login() {
           </div>
         </div>
       </section>
+      <p className="auth-disclaimer">
+        Unofficial website developed by a student of VIT-AP University. Not affiliated with or
+        endorsed by VIT-AP. Provided “as is” — by signing in you accept that user data and content
+        are the user&apos;s own responsibility and are not guaranteed or managed by the developer.
+      </p>
     </main>
   );
 }

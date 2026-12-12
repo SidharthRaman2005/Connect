@@ -353,6 +353,19 @@ img { display: block; max-width: 100%; }
 .auth-hint span { margin-right: 8px; color: var(--accent-ink); }
 .auth-footer { margin-top: 30px; color: var(--muted); font-size: 12px; }
 .auth-footer span { margin: 0 8px; color: var(--border-strong); }
+.auth-disclaimer {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: min(900px, calc(100% - 32px));
+  transform: translateX(-50%);
+  margin: 0;
+  color: var(--muted);
+  opacity: 0.65;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
 .auth-aside { display: grid; gap: 22px; align-content: center; justify-items: start; border-left: 1px solid var(--border); padding-left: 56px; }
 .auth-aside__item { display: flex; gap: 14px; align-items: flex-start; }
 .auth-aside__icon { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 18px; }
